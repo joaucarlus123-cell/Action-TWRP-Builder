@@ -157,6 +157,9 @@ jobs:
         fi
         chmod +x device/samsung/rubenslte/mkbootimg 2>/dev/null || true
         chmod +x device/samsung/matissevewifi/mkbootimg 2>/dev/null || true
+        echo "" >> device/samsung/rubenslte/BoardConfig.mk
+        echo "LZMA_RAMDISK_TARGETS := recovery" >> device/samsung/rubenslte/BoardConfig.mk
+        echo "TW_EXTRA_LANGUAGES := false" >> device/samsung/rubenslte/BoardConfig.mk
         export LC_ALL=C
         source build/envsetup.sh
         export ALLOW_MISSING_DEPENDENCIES=true
